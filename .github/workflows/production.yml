@@ -1,0 +1,14 @@
+name: Production
+on:
+  push:
+    branches: [main]
+
+jobs:
+  production:
+    uses: pmermel/vibe-framework/.github/workflows/reusable-production.yml@v1
+    with:
+      app_name: vibe-walkthrough-02
+      resource_group: vibe-walkthrough-02-rg
+      production_app: vibe-walkthrough-02-prod
+      registry: vibewalkthrough02acr
+    secrets: inherit

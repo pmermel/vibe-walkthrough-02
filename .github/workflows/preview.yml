@@ -1,0 +1,20 @@
+name: Preview
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    # Run on PRs targeting any branch — this includes the initial bootstrap PR
+    # (targeting main) as well as ongoing feature PRs (targeting develop).
+    branches: ['**']
+
+jobs:
+  preview:
+    uses: pmermel/vibe-framework/.github/workflows/reusable-preview.yml@v1
+    with:
+      app_name: vibe-walkthrough-02
+      resource_group: vibe-walkthrough-02-rg
+      container_app_environment: vibe-walkthrough-02-env
+      preview_app_prefix: vibe-walkthrough-02-pr
+      registry: vibewalkthrough02acr
+      target_port: 3000
+      backend_url: ${{ vars.VIBE_BACKEND_URL }}
+    secrets: inherit

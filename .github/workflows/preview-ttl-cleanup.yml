@@ -1,0 +1,15 @@
+name: Preview TTL Cleanup
+on:
+  schedule:
+    - cron: '0 */6 * * *'  # every 6 hours — keeps abandoned previews within the 48-hour TTL
+
+jobs:
+  ttl-cleanup:
+    uses: pmermel/vibe-framework/.github/workflows/reusable-preview-ttl-cleanup.yml@v1
+    with:
+      resource_group: vibe-walkthrough-02-rg
+      preview_app_prefix: vibe-walkthrough-02-pr
+      registry: vibewalkthrough02acr
+      app_name: vibe-walkthrough-02
+      max_age_days: 2
+    secrets: inherit
